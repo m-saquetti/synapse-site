@@ -484,6 +484,12 @@
       ctx.beginPath(); ctx.arc(px, py, R + 0.5, ang - 1.25, ang + 1.25);
       ctx.strokeStyle = `rgba(205,220,240,${0.14 + 0.3 * Math.max(0, -L[2])})`; ctx.lineWidth = 1; ctx.stroke();
     };
+    const caixasDosRotulos = [];
+    const textoDoPlaneta = (texto, x, y) => {
+      const metade = ctx.measureText(texto).width / 2;
+      caixasDosRotulos.push({ esquerda: x - metade, direita: x + metade, topo: y - 13, base: y + 4 });
+      ctx.fillText(texto, x, y);
+    };
     const desenhoPlaneta = (p) => {
       const [px, py, s, cz] = p.o, R = Math.max(3, p.tam * s), m = R * 2.4 + 40;
       if (px < -m || px > W + m || py < -m || py > H + m) return;
@@ -506,12 +512,12 @@
       ctx.font = `500 ${Math.max(10, Math.min(12.5, R * 0.55))}px ${mono}`; ctx.textAlign = 'center'; ctx.fillStyle = hover && hover.p === p ? 'rgba(244,244,245,.95)' : 'rgba(228,228,231,.72)';
       // O rótulo não sai pelas bordas nem entra sob o painel flutuante (no celular, "Engenharia" era cortado à esquerda).
       const caber = (txt) => { const meia = ctx.measureText(txt).width / 2 + 4; return Math.min(Math.max(px, meia), Math.max(meia, livre - meia)); };
-      ctx.fillText(p.x.nome, caber(p.x.nome), yl);
+      textoDoPlaneta(p.x.nome, caber(p.x.nome), yl);
       if (perto) {  // a contagem só aparece de perto, para não poluir a visão geral
         const atr = p.x.todos.filter((r) => r.situacao === 'Atrasado').length;
         ctx.font = `10px ${mono}`; ctx.fillStyle = 'rgba(161,161,170,.7)';
         const cont = `${p.x.todos.length} em andamento${atr ? ` · ${atr} atrasados` : ''}`;
-        ctx.fillText(cont, caber(cont), yl + 13);
+        textoDoPlaneta(cont, caber(cont), yl + 13);
       }
       ctx.globalAlpha = 1;
       alvos.push({ x: px, y: py, r: R * 1.4 + 6, cz, p });
@@ -569,9 +575,24 @@
       g = ctx.createRadialGradient(sx, sy, 0, sx, sy, Rs);
       g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.55, '#FFF8EA'); g.addColorStop(0.86, '#FFE4BA'); g.addColorStop(0.97, '#F4C88E'); g.addColorStop(1, 'rgba(244,200,142,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, Rs * 1.03, 0, Math.PI * 2); ctx.fill();
-      ctx.font = `500 10.5px ${mono}`; ctx.fillStyle = 'rgba(228,228,231,.7)'; ctx.textAlign = 'center';
-      ctx.fillText(d.rotuloSol, sx, sy + Rs + 22);
       alvos.push({ x: sx, y: sy, r: Rs, cz, sol: true });
+    };
+
+    const rotularSol = () => {
+      const [x, y, escala, profundidade] = SOL.o;
+      if (profundidade < GX_PERTO || x < 0 || x > livre || y < 0 || y > H) return;
+      const raio = Math.max(8, (cena.central ? 26 : 19) * escala * 1.05);
+      ctx.font = `500 10.5px ${mono}`;
+      const meia = ctx.measureText(d.rotuloSol).width / 2 + 4;
+      const candidatos = [[x, y + raio + 22], [x, y - raio - 12], [x + raio + meia + 6, y + 4], [x - raio - meia - 6, y + 4]];
+      for (const [cx, cy] of candidatos) {
+        if (cx - meia < 0 || cx + meia > livre || cy - 15 < 0 || cy + 6 > H) continue;
+        if (caixasDosRotulos.some(b => cx - meia < b.direita && cx + meia > b.esquerda && cy - 15 < b.base && cy + 6 > b.topo)) continue;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(228,228,231,.7)';
+        ctx.fillText(d.rotuloSol, cx, cy);
+        break;
+      }
     };
 
     function quadro(agora) {
@@ -615,6 +636,7 @@
       }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       alvos = [];
+      caixasDosRotulos.length = 0;
       proj(ORIGEM, SOL.o);
       const czSol = SOL.o[3];
       // órbitas e anéis de referência, atrás de tudo
@@ -665,6 +687,7 @@
           ctx.font = `10px ${mono}`; ctx.fillStyle = 'rgba(161,161,170,.7)'; ctx.fillText(`${e.toLowerCase()} · ${n}`, o[0], o[1] - 6);
         }));
       }
+      rotularSol();
       // vinheta: escurece as bordas como numa lente
       const g = ctx.createRadialGradient(W / 2 + (CX - W / 2) * 0.5, H / 2, Math.min(W, H) * 0.35, W / 2 + (CX - W / 2) * 0.5, H / 2, Math.max(W, H) * 0.75);
       g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)');

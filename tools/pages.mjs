@@ -83,6 +83,7 @@ function makeApi(token) {
         const reset = new Date(Number(res.headers.get('x-ratelimit-reset')) * 1000);
         throw new Error(`Limite da API do GitHub atingido; tente depois de ${reset.toLocaleTimeString('pt-BR')}.`);
       }
+      if (res.status === 401) throw new Error('Credencial rejeitada pelo GitHub (HTTP 401). Renove o GITHUB_TOKEN ou refaça o login no Git Credential Manager.');
       const msg = data && typeof data === 'object' ? data.message : String(data).slice(0, 200);
       const err = new Error(`${method} ${path} → ${res.status}: ${msg}`);
       err.status = res.status;
@@ -126,8 +127,10 @@ async function ensureWorkflowSource(api, repo) {
   return getPages(api, repo);
 }
 
-async function latestRun(api, repo) {
-  const { data } = await api('GET', `/repos/${repo.owner}/${repo.name}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1`);
+async function latestRun(api, repo, headSha) {
+  const query = new URLSearchParams({ per_page: '1', branch: 'main' });
+  if (headSha) query.set('head_sha', headSha);
+  const { data } = await api('GET', `/repos/${repo.owner}/${repo.name}/actions/workflows/${WORKFLOW_FILE}/runs?${query}`);
   return data.workflow_runs?.[0] ?? null;
 }
 
@@ -151,10 +154,10 @@ async function failedSteps(api, repo, runId) {
 
 async function triggerRun(api, repo, headSha) {
   // Logo depois de um push, a execução do commit pode levar alguns segundos para aparecer: espera até 45 s antes de disparar outra.
-  let before = await latestRun(api, repo);
+  let before = await latestRun(api, repo, headSha);
   for (let i = 0; i < 15 && before?.head_sha !== headSha; i += 1) {
     await sleep(3000);
-    before = await latestRun(api, repo);
+    before = await latestRun(api, repo, headSha);
   }
   if (before && before.status !== 'completed') {
     console.log(`Já há uma publicação em andamento (${before.id}); acompanhando.`);
@@ -170,7 +173,7 @@ async function triggerRun(api, repo, headSha) {
     for (let i = 0; i < 20; i += 1) {
       await sleep(3000);
       const { data } = await api('GET', `/repos/${repo.owner}/${repo.name}/actions/runs/${before.id}`);
-      if (data.status !== 'completed') return before.id;
+      if (data.run_attempt > before.run_attempt) return before.id;
     }
     throw new Error(`A execução ${before.id} não reiniciou.`);
   }
@@ -178,8 +181,8 @@ async function triggerRun(api, repo, headSha) {
   console.log('Publicação disparada manualmente (workflow_dispatch).');
   for (let i = 0; i < 20; i += 1) {
     await sleep(3000);
-    const now = await latestRun(api, repo);
-    if (now && now.id !== before?.id) return now.id;
+    const now = await latestRun(api, repo, headSha);
+    if (now?.head_sha === headSha && now.id !== before?.id) return now.id;
   }
   throw new Error('A nova execução não apareceu em Actions.');
 }
@@ -209,6 +212,7 @@ async function cmdPublicar(api, repo) {
   const pages = await ensureWorkflowSource(api, repo);
   const runId = await triggerRun(api, repo, headSha);
   const result = await waitRun(api, repo, runId);
+  if (result.head_sha !== headSha) throw new Error('A execução acompanhada pertence a outro commit.');
   if (result.conclusion !== 'success') {
     const steps = await failedSteps(api, repo, runId);
     throw new Error(`Publicação falhou (${result.html_url}). Etapas: ${steps.join('; ') || 'veja o log'}`);
