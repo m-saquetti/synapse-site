@@ -1,0 +1,89 @@
+/* Galáxia de projetos (assets/js/galaxy.js), no padrão do Órbita.
+   Sempre escura, nos dois temas do site: os tokens escuros do Órbita são redefinidos em .gx (orbita.css).
+   O painel fica à direita sobre o espaço; em quadros estreitos ele desce para baixo do canvas. */
+.orb .gx {
+  position: relative; height: clamp(520px, calc(100svh - 230px), 700px); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; color: var(--texto);
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, #121217 0%, #0B0B0E 55%, #070709 100%);
+  container: gx / inline-size;
+}
+html[data-theme="light"] .orb .gx { border-color: rgba(15, 23, 42, .22); box-shadow: 0 6px 24px rgba(15, 23, 42, .12); }
+.gx-espaco { position: absolute; inset: 0; }
+.gx canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; outline: none; }
+.gx canvas:focus-visible { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); }
+.gx-titulo { position: absolute; left: 18px; top: 15px; right: 330px; pointer-events: none; }
+.gx-titulo h2 { font-size: 20px; letter-spacing: -.015em; margin-top: 3px; font-weight: 500; }
+.gx-titulo p { font-size: 12px; color: var(--texto-2); margin-top: 2px; }
+.gx-titulo .gx-ajuda { font-size: 11px; color: var(--texto-3); margin-top: 6px; }
+.gx-painel {
+  position: absolute; right: 14px; top: 14px; width: 292px; max-height: calc(100% - 28px); overflow: auto; overscroll-behavior: contain;
+  background: rgba(15, 15, 18, .78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--borda); border-radius: var(--raio); padding: 13px 14px 12px; scrollbar-width: thin;
+}
+.gx-painel header h3 { font-size: 14px; font-weight: 500; }
+.gx-voltar { background: none; border: 0; padding: 2px 0; color: var(--texto-3); font-size: 11.5px; margin-bottom: 4px; }
+.gx-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--borda); border: 1px solid var(--borda); border-radius: 8px; overflow: hidden; margin: 10px 0; }
+.gx-numeros div { background: var(--fundo-2); padding: 8px 10px; display: grid; }
+.gx-numeros b { font-size: 20px; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gx-numeros span { font-size: 10.5px; color: var(--texto-3); }
+.gx-leg { display: grid; gap: 2px; }
+.gx-leg button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; background: none; border: 0; border-radius: 5px; padding: 4px 6px; font-size: 12px; color: var(--texto-2); text-align: left; transition: background .2s, opacity .2s; }
+.gx-leg button i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.gx-leg button b { margin-left: auto; font: 11px var(--mono); color: var(--texto-3); font-weight: 400; }
+.gx-leg button[aria-pressed="false"] { opacity: .45; }
+.gx-leg button[aria-pressed="false"] i { background: transparent !important; outline: 1px solid var(--texto-3); }
+.gx-sec { margin: 12px 0 5px; }
+.gx-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.gx-lista button { width: 100%; min-height: 28px; display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; background: none; border: 0; border-radius: 5px; padding: 5px 6px; text-align: left; font-size: 11.8px; color: var(--texto-2); }
+.gx-lista i { width: 7px; height: 7px; border-radius: 50%; transform: translateY(-1px); }
+.gx-lista span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gx-lista span b { font-weight: 400; color: var(--texto-3); }
+.gx-lista em { font: 10.5px var(--mono); font-style: normal; color: var(--texto-3); white-space: nowrap; }
+.gx-nota { font-size: 11px; color: var(--texto-3); margin-top: 12px; line-height: 1.45; }
+.gx-controles { position: absolute; left: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: calc(100% - 336px); }
+.gx-seg { display: inline-flex; background: rgba(15, 15, 18, .8); border: 1px solid var(--borda); border-radius: 7px; padding: 2px; }
+.gx-seg button { background: none; border: 0; border-radius: 5px; min-height: 28px; padding: 4px 10px; font-size: 12px; color: var(--texto-2); white-space: nowrap; }
+.gx-seg button[aria-pressed="true"] { background: rgba(255, 255, 255, .09); color: var(--texto); }
+.gx-ferr { display: flex; gap: 6px; }
+.gx-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; background: rgba(15, 15, 18, .8); border: 1px solid var(--borda); border-radius: 7px; color: var(--texto-2); font-size: 13px; }
+.gx-btn svg { width: 13px; height: 13px; }
+.gx-btn:active, .gx-seg button:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) {
+  .gx-voltar:hover { color: var(--texto); }
+  .gx-leg button:hover, .gx-lista button:hover { background: rgba(255, 255, 255, .045); color: var(--texto); }
+  .gx-btn:hover, .gx-seg button:hover { color: var(--texto); border-color: var(--borda-2); }
+}
+.gx-dica { position: absolute; z-index: 5; max-width: 300px; pointer-events: none; background: rgba(22, 22, 26, .96); border: 1px solid var(--borda-2); border-radius: 8px; padding: 9px 11px; font-size: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); display: grid; gap: 3px; }
+.gx-dica[hidden] { display: none; }
+.gx-dica b { font-weight: 500; line-height: 1.35; }
+.gx-d-t { display: flex; gap: 8px; font-size: 10.5px; color: var(--texto-3); }
+.gx-d-t .mono { color: var(--texto-2); }
+.gx-d-l { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--texto-2); }
+.gx-d-l i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.gx-estatico { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texto-2); font-size: 13px; padding: 24px; text-align: center; }
+
+@container gx (max-width: 980px) {
+  .gx-painel { width: 248px; }
+  .gx-titulo { right: 280px; }
+  .gx-controles { max-width: calc(100% - 290px); }
+}
+/* Quadro estreito: canvas em cima, controles logo abaixo dele (quebram de linha, todos visíveis) e painel no fim.
+   Antes os controles ficavam numa linha que rolava de lado, sem indicação: "De lado", pausa e zoom ficavam fora da tela. */
+@container orb (max-width: 720px) {
+  .orb .gx { height: auto; display: flex; flex-direction: column; }
+  .gx-espaco { position: relative; inset: auto; height: auto; flex: none; display: flex; flex-direction: column; }
+  .gx canvas { position: relative; inset: auto; width: 100%; height: 430px; flex: none; }
+  .gx-titulo { right: 18px; }
+  .gx-titulo h2 { font-size: 17px; }
+  .gx-titulo .gx-ajuda { display: none; }
+  .gx-painel { position: static; width: auto; max-height: none; margin: 0; border-width: 1px 0 0; border-radius: 0; background: var(--fundo-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .gx-controles { position: static; max-width: none; padding: 10px; border-top: 1px solid var(--borda); background: var(--fundo-2); }
+  .gx-controles .gx-seg { flex: 1 1 auto; }
+  .gx-controles .gx-seg button { flex: 1 1 auto; min-height: 32px; }
+  /* Os 4 botões de ícone formam uma barra própria quando não cabem ao lado dos seletores (nunca sobra um sozinho). */
+  .gx-ferr { flex: 1 1 auto; }
+  .gx-ferr .gx-btn { flex: 1 1 0; width: auto; min-width: 40px; height: 34px; }
+}
+/* Toque: arrastar na vertical rola a página (a galáxia ocupa quase a tela toda no celular); na horizontal gira; pinça aproxima. */
+@media (pointer: coarse) {
+  .gx canvas { touch-action: pan-y; }
+}

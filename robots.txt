@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /qa/
+Disallow: /tools/
+
+Sitemap: https://m-saquetti.github.io/synapse-site/sitemap.xml

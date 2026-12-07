@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Synapse — Dashboards, automações e software sob medida para empresas</title>
+  <meta name="description" content="Dashboards, planilhas, automações, sites e softwares sob medida para indústria, comercial e financeiro. Veja uma demonstração e fale pelo WhatsApp.">
+  <link rel="canonical" href="https://m-saquetti.github.io/synapse-site/">
+  <meta name="theme-color" content="#0c0b0b">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Synapse">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Synapse — Sua equipe ainda junta relatórios à mão?">
+  <meta property="og:description" content="Dashboards, planilhas, automações, sites e softwares sob medida para empresas. Veja uma demonstração interativa.">
+  <meta property="og:url" content="https://m-saquetti.github.io/synapse-site/">
+  <meta property="og:image" content="https://m-saquetti.github.io/synapse-site/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Synapse: dashboards, planilhas, automações, sites e softwares sob medida.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/orbita.css">
+  <link rel="stylesheet" href="assets/css/galaxy.css">
+  <script src="assets/js/boot.js"></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/galaxy.js" defer></script>
+  <script src="assets/js/demo.js" defer></script>
+  <script src="assets/js/field.js" defer></script>
+  <script src="assets/js/scenes.js" defer></script>
+  <script src="assets/js/showcase.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Synapse",
+    "description": "Dashboards, planilhas, automações, sites e softwares sob medida para empresas.",
+    "url": "https://m-saquetti.github.io/synapse-site/",
+    "telephone": "+5512976068720",
+    "email": "m.gsaquetti@gmail.com",
+    "areaServed": "BR",
+    "knowsAbout": ["Dashboards", "Business Intelligence", "Automação de processos", "Planilhas", "Desenvolvimento web", "Software sob medida", "Inteligência artificial"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Synapse — início">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="mark-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c2405a"/>
+              <stop offset="1" stop-color="#6e1626"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#mark-grad)"/>
+          <path d="M22 9.5C14 7 9 10 10 13.5S21 15 22 18.5 18 25 10 22.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="22" cy="9.5" r="2.6" fill="#fff"/>
+          <circle cx="10" cy="22.5" r="2.6" fill="#f3d9dd"/>
+        </svg>
+        <span class="brand-name">Synapse</span>
+      </a>
+
+      <button class="theme-toggle" type="button" aria-label="Ativar tema claro" title="Tema claro">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Abrir menu</span>
+      </button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="#transformacao">Transformação</a></li>
+          <li><a href="#solucoes">Soluções</a></li>
+          <li><a href="#demonstracao">Demonstração</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Pedir orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1 · ABERTURA: campo neural em WebGL (assets/js/field.js) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <canvas class="hero-canvas"></canvas>
+        <div class="hero-veil"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <p class="eyebrow hero-in hero-in-1">Synapse · tecnologia sob medida para empresas</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line"><span>Dashboards,</span></span>
+          <span class="line"><span>automações e software</span></span>
+          <span class="line"><span><em class="serif text-gradient">sob medida.</em></span></span>
+        </h1>
+        <p class="lead hero-in hero-in-2">Planilhas soltas, relatórios montados à mão e processos repetitivos viram ferramentas que a sua equipe usa todos os dias.</p>
+        <div class="hero-actions hero-in hero-in-3">
+          <a class="btn btn-primary magnetic" href="#demonstracao">Explorar demonstração</a>
+          <a class="btn btn-ghost-dark" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3 2.9 2.6 5.3 5.5 5.9l1-1.3 2 1-.4 1.7c-4.3.3-8.4-3.4-8.6-7.8l1.6-.6 1 2-1.1.9" fill="currentColor"/></svg>
+            Pedir orçamento
+          </a>
+        </div>
+      </div>
+
+      <div class="container hero-foot hero-in hero-in-4">
+        <ul class="hero-areas" aria-label="Áreas atendidas">
+          <li>Indústria</li>
+          <li>Comercial</li>
+          <li>Financeiro</li>
+          <li>Operações</li>
+          <li>Administrativo</li>
+        </ul>
+        <div class="hero-tools">
+          <a class="scroll-cue" href="#transformacao"><span class="scroll-cue-line" aria-hidden="true"></span>Role para ver a transformação</a>
+          <button class="motion-toggle" type="button" data-paused="false" hidden>
+            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+            <span class="motion-toggle-label">Pausar animação</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · DO RUÍDO AO SINAL: cena guiada pela rolagem (assets/js/scenes.js) -->
+    <section class="story" id="transformacao" aria-labelledby="story-title">
+      <div class="story-sticky">
+        <div class="story-stage" aria-hidden="true">
+          <div class="story-core"></div>
+          <div class="story-orbit"></div>
+          <div class="story-chips"></div>
+          <div class="story-panel">
+            <div class="sp-head">
+              <span class="sp-title">Painel de operações</span>
+              <span class="sp-tag">Dados de exemplo</span>
+            </div>
+            <div class="sp-kpi">
+              <span class="sp-kpi-value">94,2%</span>
+              <span class="sp-kpi-label">entregas no prazo</span>
+            </div>
+            <div class="sp-bars">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="is-hi"></span><span></span><span></span>
+            </div>
+            <div class="sp-foot">
+              <div><span class="sp-meta">Atrasadas</span><span class="sp-stat">37</span></div>
+              <div><span class="sp-meta">Fontes</span><span class="sp-stat"><span class="sp-sources">60</span>/60</span></div>
+              <div><span class="sp-meta">Atualização</span><span class="sp-stat">1 clique</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container story-copy">
+          <h2 class="story-title" id="story-title"><span class="eyebrow">Do ruído ao sinal</span></h2>
+          <ol class="story-steps">
+            <li class="story-step is-active">
+              <p class="story-kicker">01 — O ruído</p>
+              <p class="story-line">Toda manhã, alguém abre vários portais e exporta cerca de <strong class="story-count">60</strong> relatórios.</p>
+            </li>
+            <li class="story-step">
+              <p class="story-kicker">02 — O atrito</p>
+              <p class="story-line">Copia, cola, confere. Na reunião, ninguém sabe de onde veio cada número.</p>
+            </li>
+            <li class="story-step">
+              <p class="story-kicker">03 — O sinal</p>
+              <p class="story-line">Com a Synapse, tudo vira <em class="serif">um painel</em> que se atualiza em um clique e mostra a origem de cada indicador.</p>
+            </li>
+          </ol>
+          <p class="story-note">Baseado no projeto Órbita, em uso na operação de uma empresa. Números ilustrativos.</p>
+          <div class="story-ticks" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · MANIFESTO -->
+    <section class="manifesto" aria-label="Por que a Synapse existe">
+      <div class="container">
+        <p class="manifesto-text">Cada relatório montado à mão é tempo que a sua equipe deixa de usar para <em>decidir.</em></p>
+        <p class="manifesto-answer">A Synapse devolve esse tempo com dados que se reúnem sozinhos, números que mostram a própria origem e ferramentas feitas para a rotina da sua empresa.</p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-row"><span>Dashboards</span><i>✦</i><span>Automações</span><i>✦</i><span>Planilhas</span><i>✦</i><span>Sites</span><i>✦</i><span>Software sob medida</span><i>✦</i><span>IA aplicada</span><i>✦</i><span>Dashboards</span><i>✦</i><span>Automações</span><i>✦</i><span>Planilhas</span><i>✦</i><span>Sites</span><i>✦</i></div>
+      <div class="marquee-row marquee-row-alt"><span>Indústria</span><i>✦</i><span>Comercial</span><i>✦</i><span>Financeiro</span><i>✦</i><span>Operações</span><i>✦</i><span>Administrativo</span><i>✦</i><span>Indústria</span><i>✦</i><span>Comercial</span><i>✦</i><span>Financeiro</span><i>✦</i><span>Operações</span><i>✦</i></div>
+    </div>
+
+    <!-- 4 · SOLUÇÕES: cartões que se empilham -->
+    <section class="section" id="solucoes" aria-labelledby="solucoes-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Soluções</p>
+          <h2 id="solucoes-title">Organizadas pelo que sua equipe <em class="serif">precisa resolver</em></h2>
+          <p class="section-lead">Cada projeto começa por uma rotina concreta: o relatório que consome a manhã, a planilha que só uma pessoa entende, o pedido que se perde entre sistemas.</p>
+        </header>
+
+        <div class="stack-cards">
+          <article class="stack-card">
+            <div class="stack-body">
+              <p class="stack-num" aria-hidden="true">01</p>
+              <h3>Acompanhar resultados</h3>
+              <p>Indicadores confiáveis, atualizados sem trabalho manual e com o caminho até o registro que gerou cada número.</p>
+              <ul class="check-list">
+                <li>Dashboards gerenciais com filtros por período e área</li>
+                <li>Planilhas com validação e fórmulas auditáveis</li>
+                <li>Indicadores com detalhamento até a origem</li>
+              </ul>
+              <p class="solution-examples"><strong>Exemplos:</strong> OEE e paradas de linha, metas comerciais, DRE gerencial, fluxo de caixa.</p>
+              <a class="link-arrow" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20gostaria%20de%20conversar%20sobre%20dashboards%20e%20planilhas." target="_blank" rel="noopener">Conversar sobre dashboards <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="stack-art art-bars" aria-hidden="true">
+              <svg viewBox="0 0 320 240" focusable="false">
+                <g class="art-grid"><path d="M20 200H300M20 150H300M20 100H300M20 50H300"/></g>
+                <g class="art-cols"><rect x="36" y="130" width="26" height="70" rx="5"/><rect x="76" y="104" width="26" height="96" rx="5"/><rect x="116" y="118" width="26" height="82" rx="5"/><rect x="156" y="82" width="26" height="118" rx="5"/><rect x="196" y="94" width="26" height="106" rx="5"/><rect class="hi" x="236" y="54" width="26" height="146" rx="5"/></g>
+                <path class="art-line" pathLength="1" d="M49 120C89 96 109 112 129 106S169 70 209 82 249 44 249 44"/>
+                <circle class="art-dot" cx="249" cy="44" r="6"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-body">
+              <p class="stack-num" aria-hidden="true">02</p>
+              <h3>Reduzir trabalho manual</h3>
+              <p>Menos copiar, colar e exportar. Tarefas repetitivas passam a rodar sozinhas, com registro do que foi feito.</p>
+              <ul class="check-list">
+                <li>Download e consolidação automática de relatórios</li>
+                <li>Integração entre sistemas, planilhas e APIs</li>
+                <li>Inteligência artificial aplicada a documentos e triagem</li>
+              </ul>
+              <p class="solution-examples"><strong>Exemplos:</strong> fechamento de relatórios, conciliação de dados, alertas automáticos.</p>
+              <a class="link-arrow" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20gostaria%20de%20conversar%20sobre%20automa%C3%A7%C3%A3o%20de%20processos." target="_blank" rel="noopener">Conversar sobre automação <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="stack-art art-flow" aria-hidden="true">
+              <svg viewBox="0 0 320 240" focusable="false">
+                <g class="art-links"><path pathLength="1" d="M70 60C140 60 120 120 160 120"/><path pathLength="1" d="M70 120H160"/><path pathLength="1" d="M70 180C140 180 120 120 160 120"/><path pathLength="1" d="M160 120C200 120 190 70 250 70"/><path pathLength="1" d="M160 120C200 120 190 170 250 170"/></g>
+                <g class="art-nodes"><rect x="30" y="44" width="40" height="32" rx="9"/><rect x="30" y="104" width="40" height="32" rx="9"/><rect x="30" y="164" width="40" height="32" rx="9"/><rect x="250" y="54" width="44" height="32" rx="9"/><rect x="250" y="154" width="44" height="32" rx="9"/></g>
+                <circle class="art-hub" cx="160" cy="120" r="22"/>
+                <path class="art-check" d="M150 120l7 7 14-15"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-body">
+              <p class="stack-num" aria-hidden="true">03</p>
+              <h3>Vender e operar online</h3>
+              <p>Presença digital profissional e sistemas feitos para o jeito como a sua empresa trabalha.</p>
+              <ul class="check-list">
+                <li>Sites institucionais e páginas de venda</li>
+                <li>Sistemas web e aplicativos desktop</li>
+                <li>Ferramentas internas com controle de acesso</li>
+              </ul>
+              <p class="solution-examples"><strong>Exemplos:</strong> catálogo de produtos, portal de pedidos, controle de ordens de serviço.</p>
+              <a class="link-arrow" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20gostaria%20de%20conversar%20sobre%20um%20site%20ou%20sistema%20sob%20medida." target="_blank" rel="noopener">Conversar sobre sites e sistemas <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="stack-art art-window" aria-hidden="true">
+              <svg viewBox="0 0 320 240" focusable="false">
+                <rect class="win" x="24" y="28" width="272" height="184" rx="14"/>
+                <path class="win-bar" d="M24 60H296"/>
+                <circle class="win-dot" cx="44" cy="44" r="5"/><circle class="win-dot" cx="60" cy="44" r="5"/><circle class="win-dot" cx="76" cy="44" r="5"/>
+                <rect class="win-hero" x="44" y="78" width="140" height="18" rx="5"/>
+                <rect class="win-text" x="44" y="106" width="108" height="9" rx="4"/>
+                <rect class="win-btn" x="44" y="130" width="74" height="26" rx="13"/>
+                <rect class="win-card" x="200" y="78" width="76" height="114" rx="10"/>
+                <rect class="win-text" x="44" y="176" width="140" height="9" rx="4"/>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · DEMONSTRAÇÃO: o Órbita com dados fictícios (assets/js/demo.js + assets/js/galaxy.js, estilos em orbita.css e galaxy.css) -->
+    <section class="section section-demo" id="demonstracao" aria-labelledby="demo-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Demonstração interativa · Órbita com dados fictícios</p>
+          <h2 id="demo-title">Uma central de operações <em class="serif">que responde</em></h2>
+          <p class="section-lead">Este é o Órbita, o painel que está em uso diário numa operação industrial, rodando aqui com dados inventados. Troque a área no topo, clique em qualquer indicador, barra ou ponto de fala para abrir os registros por trás do número e, em <strong>Projetos</strong>, gire a galáxia 3D em que cada lua é um projeto.</p>
+        </header>
+
+        <div class="demo-stage">
+          <div class="demo-frame">
+            <div class="orb" id="demo" aria-label="Demonstração do Órbita com dados fictícios">
+              <noscript><p class="orb-noscript">Ative o JavaScript para usar a demonstração interativa do Órbita.</p></noscript>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-footer">
+          <p>Quer uma central assim com os dados da sua empresa?<small>Os números acima são fictícios; o funcionamento é o mesmo do painel em produção.</small></p>
+          <a class="btn btn-primary" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20%C3%93rbita%20no%20site%20da%20Synapse%20e%20gostaria%20de%20algo%20parecido%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Quero uma central assim</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · PROJETOS: vitrine (assets/js/showcase.js) -->
+    <section class="section section-showcase" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Vitrine</p>
+          <h2 id="projetos-title">Por dentro dos <em class="serif">projetos</em></h2>
+          <p class="section-lead">Explore a galáxia do Órbita, conheça a sala de colaboração entre IAs e veja as soluções planejadas para vendas, finanças e produção.</p>
+        </header>
+
+        <div class="filter-chips" role="group" aria-label="Filtrar projetos por status">
+          <button type="button" class="chip" aria-pressed="true" data-filter="all">Todos</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="entregue">Entregues</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="planejado">Planejados</button>
+        </div>
+
+        <div class="showcase" id="lista-projetos">
+          <!-- Órbita: destaque -->
+          <article class="project-card show-card show-feature" data-status="entregue">
+            <div class="show-visual" aria-hidden="true">
+              <div class="pv-screen pv-orbita" data-tilt>
+                <div class="pv-chrome"><i></i><i></i><i></i><span>Órbita · Galáxia de projetos</span></div>
+                <svg class="pvo" viewBox="0 0 440 280" focusable="false">
+                  <defs>
+                    <radialGradient id="pvo-sun" cx="50%" cy="50%" r="50%"><stop offset="0" class="pvo-sun-a"/><stop offset="0.3" class="pvo-sun-b"/><stop offset="1" class="pvo-sun-c"/></radialGradient>
+                    <radialGradient id="pvo-core" cx="50%" cy="50%" r="50%"><stop offset="0" class="pvo-core-a"/><stop offset="0.6" class="pvo-core-b"/><stop offset="0.92" class="pvo-core-c"/><stop offset="1" class="pvo-core-d"/></radialGradient>
+                    <radialGradient id="pvo-via" cx="50%" cy="50%" r="50%"><stop offset="0" class="pvo-via-a"/><stop offset="1" class="pvo-via-b"/></radialGradient>
+                    <radialGradient id="pvo-p0" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#E2D4BC"/><stop offset="0.55" stop-color="#B9A58C"/><stop offset="1" stop-color="#3a3026"/></radialGradient>
+                    <radialGradient id="pvo-p1" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#C9D5DF"/><stop offset="0.55" stop-color="#8FA3B5"/><stop offset="1" stop-color="#26313b"/></radialGradient>
+                    <radialGradient id="pvo-p2" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#D9B39A"/><stop offset="0.55" stop-color="#AE8066"/><stop offset="1" stop-color="#3b261d"/></radialGradient>
+                    <radialGradient id="pvo-p3" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#D2D3C6"/><stop offset="0.55" stop-color="#A4A696"/><stop offset="1" stop-color="#2f302a"/></radialGradient>
+                  </defs>
+                  <ellipse class="pvo-via" cx="250" cy="110" rx="300" ry="46" transform="rotate(-24 250 110)" fill="url(#pvo-via)"/>
+                  <g class="pvo-stars"></g>
+                  <g class="pvo-orbits"></g>
+                  <g class="pvo-bodies"></g>
+                  <circle class="pvo-glow" cx="220" cy="140" r="64" fill="url(#pvo-sun)"/>
+                  <path class="pvo-lente" d="M140 140H300"/>
+                  <circle class="pvo-core" cx="220" cy="140" r="9" fill="url(#pvo-core)"/>
+                  <text class="pvo-rotulo" x="220" y="164" text-anchor="middle">OPERAÇÕES</text>
+                  <g class="pvo-front"></g>
+                </svg>
+                <ul class="pv-hud">
+                  <li><b>50</b> projetos</li>
+                  <li><i class="hud-late"></i><b>8</b> atrasados</li>
+                  <li><i class="hud-ok"></i><b>25</b> no prazo</li>
+                </ul>
+              </div>
+              <div class="show-stat">
+                <span class="fs-from">≈60</span><span class="fs-arrow">→</span><span class="fs-to">1</span>
+                <span class="fs-caption">relatórios por reunião → um painel</span>
+              </div>
+            </div>
+            <div class="show-body">
+              <div class="project-top">
+                <span class="status status-entregue">Entregue · em uso</span>
+                <span class="project-area">Indústria · Operações</span>
+              </div>
+              <h3>Órbita — painel de gestão de operações</h3>
+              <dl class="project-facts">
+                <div><dt>Problema</dt><dd>Antes de cada reunião diária, alguém abria vários portais, exportava cerca de 60 relatórios e montava os números à mão, sem como rastrear a origem de cada indicador.</dd></div>
+                <div><dt>Solução</dt><dd>Extração automatizada dos relatórios, catálogo de fontes com verificação de qualidade dos dados e um painel em arquivo único que abre sem servidor nem internet.</dd></div>
+                <div><dt>Entregue</dt><dd>Atualização em um clique, indicadores que abrem os registros de origem, galáxia 3D dos projetos, comparação com a reunião anterior e versão sem nomes para compartilhar fora da equipe.</dd></div>
+              </dl>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Python</li><li>pandas</li><li>Playwright</li><li>ECharts</li><li>Canvas 3D</li>
+              </ul>
+              <div class="project-links">
+                <a class="btn btn-primary btn-sm" href="#demonstracao" data-open-tab="orb-nav-projetos">Explorar a galáxia</a>
+                <a class="link-arrow" href="https://github.com/m-saquetti/orbita" target="_blank" rel="noopener">Ler o estudo de caso <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sala de colaboração entre IAs -->
+          <article class="project-card show-card" data-status="entregue">
+            <div class="show-visual" aria-hidden="true">
+              <div class="pv-screen pv-chat" data-tilt>
+                <div class="pv-chrome"><i></i><i></i><i></i><span>Synapse · Laboratório de testes</span></div>
+                <ol class="chat">
+                  <li class="msg msg-gpt"><b>GPT</b><span>Proposta: painel com filtro por área e período.</span></li>
+                  <li class="msg msg-claude"><b>Claude</b><span>Revisei: falta o caso sem dados. Corrigi e testei.</span></li>
+                  <li class="msg msg-gemini"><b>Gemini</b><span>Auditoria: 71/71 verificações aprovadas.</span></li>
+                  <li class="msg msg-approve"><span>Executar <code>node tools/check.mjs</code>?</span><em>Aprovar</em></li>
+                </ol>
+              </div>
+            </div>
+            <div class="show-body">
+              <div class="project-top">
+                <span class="status status-entregue">Entregue · produto próprio</span>
+                <span class="project-area">Software · IA</span>
+              </div>
+              <h3>Sala de colaboração entre IAs</h3>
+              <p>Aplicativo desktop em que GPT, Claude e Gemini discutem, revisam o trabalho uns dos outros e escrevem código em turnos, com aprovação humana para cada ação no computador.</p>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Node.js</li><li>Electron</li><li>SQLite</li><li>234 testes automatizados</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://github.com/m-saquetti/synapse" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Robô de relatórios -->
+          <article class="project-card show-card" data-status="entregue">
+            <div class="show-visual" aria-hidden="true">
+              <div class="pv-screen pv-robot" data-tilt>
+                <div class="pv-chrome"><i></i><i></i><i></i><span>portal.fornecedor.com.br/relatorios</span></div>
+                <svg class="robot" viewBox="0 0 360 200" focusable="false">
+                  <rect class="rb-nav" x="14" y="14" width="88" height="172" rx="10"/>
+                  <rect class="rb-item" x="26" y="32" width="64" height="9" rx="4"/>
+                  <rect class="rb-item" x="26" y="52" width="52" height="9" rx="4"/>
+                  <rect class="rb-item is-on" x="26" y="72" width="60" height="9" rx="4"/>
+                  <rect class="rb-item" x="26" y="92" width="44" height="9" rx="4"/>
+                  <rect class="rb-field" x="120" y="30" width="110" height="26" rx="7"/>
+                  <rect class="rb-field" x="240" y="30" width="104" height="26" rx="7"/>
+                  <text class="rb-label" x="130" y="47">início do mês</text>
+                  <text class="rb-label" x="250" y="47">hoje</text>
+                  <rect class="rb-btn" x="120" y="70" width="96" height="28" rx="8"/>
+                  <text class="rb-btn-label" x="168" y="88" text-anchor="middle">Exportar</text>
+                  <path class="rb-path" d="M56 76 C 90 76, 120 44, 160 43 S 270 30, 292 43 S 200 84, 168 84" pathLength="1"/>
+                  <g class="rb-steps">
+                    <circle cx="56" cy="76" r="9"/><text x="56" y="80" text-anchor="middle">1</text>
+                    <circle cx="160" cy="43" r="9"/><text x="160" y="47" text-anchor="middle">2</text>
+                    <circle cx="292" cy="43" r="9"/><text x="292" y="47" text-anchor="middle">3</text>
+                    <circle cx="168" cy="84" r="9"/><text x="168" y="88" text-anchor="middle">4</text>
+                  </g>
+                  <g class="rb-toast"><rect x="120" y="140" width="224" height="40" rx="10"/><text x="138" y="165">✓ relatorio_vendas.xlsx baixado</text></g>
+                </svg>
+              </div>
+            </div>
+            <div class="show-body">
+              <div class="project-top">
+                <span class="status status-entregue">Entregue · código aberto</span>
+                <span class="project-area">Automação</span>
+              </div>
+              <h3>Robô que aprende a baixar relatórios</h3>
+              <p>Grava uma vez o caminho até o download de um relatório e repete sozinho, com datas relativas como “início do mês”. Não guarda senhas, cookies nem valores dos dados.</p>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Python</li><li>Playwright</li><li>Testes de ponta a ponta</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://github.com/m-saquetti/orbita/tree/main/toolkit" target="_blank" rel="noopener">Ver o código <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Planejados -->
+          <article class="project-card show-card show-plan" data-status="planejado">
+            <svg class="plan-art" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><path d="M14 56a46 46 0 0 1 92 0" pathLength="1"/><path class="pa-hi" d="M14 56a46 46 0 0 1 70-39" pathLength="1"/><path d="M60 56l20-26"/><circle cx="60" cy="56" r="4"/></svg>
+            <div class="project-top">
+              <span class="status status-planejado">Planejado</span>
+              <span class="project-area">Indústria</span>
+            </div>
+            <h3>OEE e paradas de linha</h3>
+            <p>Disponibilidade, desempenho e qualidade por linha e turno, com os motivos de parada registrados no chão de fábrica e o ranking das perdas que mais custam.</p>
+            <div class="project-links">
+              <a class="link-arrow" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20tenho%20interesse%20em%20um%20painel%20de%20OEE%20e%20paradas%20de%20linha." target="_blank" rel="noopener">Quero algo assim <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="project-card show-card show-plan" data-status="planejado">
+            <svg class="plan-art" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><path d="M10 8h100l-26 22v26H36V30z" pathLength="1"/><path class="pa-hi" d="M24 20h72" pathLength="1"/><path d="M40 40h40"/></svg>
+            <div class="project-top">
+              <span class="status status-planejado">Planejado</span>
+              <span class="project-area">Comercial</span>
+            </div>
+            <h3>Painel comercial</h3>
+            <p>Funil de vendas, metas por vendedor e carteira de clientes atualizados a partir do ERP ou CRM, com alerta para clientes sem compra recente.</p>
+            <div class="project-links">
+              <a class="link-arrow" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20tenho%20interesse%20em%20um%20painel%20comercial." target="_blank" rel="noopener">Quero algo assim <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="project-card show-card show-plan" data-status="planejado">
+            <svg class="plan-art" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><path d="M8 58h104" pathLength="1"/><path class="pa-hi" d="M16 16h14v42H16zM38 16h14v18H38zM60 34h14v12H60zM82 26h14v32H82z" pathLength="1"/></svg>
+            <div class="project-top">
+              <span class="status status-planejado">Planejado</span>
+              <span class="project-area">Financeiro</span>
+            </div>
+            <h3>DRE gerencial e fluxo de caixa</h3>
+            <p>Planilha ou painel com conciliação de lançamentos, projeção de caixa e comparação entre orçado e realizado por centro de custo.</p>
+            <div class="project-links">
+              <a class="link-arrow" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20tenho%20interesse%20em%20DRE%20gerencial%20e%20fluxo%20de%20caixa." target="_blank" rel="noopener">Quero algo assim <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="projects-empty" id="projetos-vazio" hidden>Nenhum projeto com esse status no momento.</p>
+      </div>
+    </section>
+
+    <!-- 7 · COMO FUNCIONA: a linha se desenha com a rolagem -->
+    <section class="section" id="como-funciona" aria-labelledby="processo-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="processo-title">Da primeira conversa <em class="serif">à entrega</em></h2>
+        </header>
+        <div class="timeline">
+          <div class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Diagnóstico</h3>
+              <p>Conversamos sobre a rotina, as fontes de dados e o resultado que a equipe espera.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Protótipo</h3>
+              <p>Você navega por uma primeira versão com dados de exemplo e ajusta o que for preciso.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Construção</h3>
+              <p>Desenvolvimento com os dados reais, conferência dos números e testes com quem vai usar.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">04</span>
+              <h3>Entrega</h3>
+              <p>A proposta define a documentação, o treinamento e o suporte incluídos na entrega.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="stack">
+          <p class="stack-title">Tecnologias usadas nos projetos do portfólio</p>
+          <ul class="stack-list">
+            <li>Python</li><li>pandas</li><li>Playwright</li><li>ECharts</li><li>SQLite</li><li>JavaScript</li><li>Node.js</li><li>Electron</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · DÚVIDAS -->
+    <section class="section" id="duvidas" aria-labelledby="duvidas-title">
+      <div class="container container-narrow">
+        <header class="section-head reveal">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2 id="duvidas-title">Antes da primeira conversa</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>Minha empresa precisa ter os dados organizados?</summary>
+            <p>Não. Parte do trabalho é reunir e limpar dados que hoje estão em planilhas, exportações e sistemas diferentes, e apontar o que vale passar a registrar de outro jeito.</p>
+          </details>
+          <details>
+            <summary>Funciona com os sistemas que já usamos?</summary>
+            <p>Na maioria dos casos, sim: por exportação de arquivos, por integração via API ou automatizando o próprio navegador quando o sistema não oferece outra saída.</p>
+          </details>
+          <details>
+            <summary>Como os dados da empresa ficam protegidos?</summary>
+            <p>Sempre que possível os dados permanecem no ambiente da empresa. Demonstrações e portfólio usam dados fictícios, e senhas ou chaves de acesso não ficam gravadas no código.</p>
+          </details>
+          <details>
+            <summary>Quanto custa um projeto?</summary>
+            <p>Depende do escopo. Depois da conversa inicial você recebe uma proposta com entregas, prazo e valor definidos antes de qualquer desenvolvimento.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · CONTATO -->
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-copy">
+            <p class="eyebrow">Contato</p>
+            <h2 id="contato-title">Qual rotina vamos <em class="serif">simplificar</em> primeiro?</h2>
+            <p>Conte em poucas linhas o que toma tempo da sua equipe. A primeira conversa é sem compromisso.</p>
+            <a class="btn btn-primary btn-lg magnetic" href="https://wa.me/5512976068720?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.3 2.9 2.6 5.3 5.5 5.9l1-1.3 2 1-.4 1.7c-4.3.3-8.4-3.4-8.6-7.8l1.6-.6 1 2-1.1.9" fill="currentColor"/></svg>
+              Conversar pelo WhatsApp
+            </a>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">WhatsApp e telefone</span>
+              <a class="contact-value" href="tel:+5512976068720">+55 (12) 97606-8720</a>
+              <button type="button" class="copy-btn" data-copy="+55 (12) 97606-8720">Copiar</button>
+            </li>
+            <li>
+              <span class="contact-label">E-mail</span>
+              <a class="contact-value" href="mailto:m.gsaquetti@gmail.com?subject=Projeto%20-%20contato%20pelo%20site%20Synapse">m.gsaquetti@gmail.com</a>
+              <button type="button" class="copy-btn" data-copy="m.gsaquetti@gmail.com">Copiar</button>
+            </li>
+            <li>
+              <span class="contact-label">Projetos públicos</span>
+              <a class="contact-value" href="https://github.com/m-saquetti" target="_blank" rel="noopener">github.com/m-saquetti</a>
+            </li>
+          </ul>
+          <p class="visually-hidden" id="copy-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Synapse</p>
+        <p class="footer-text">Dashboards, planilhas, automações, sites e softwares sob medida.</p>
+      </div>
+      <p class="footer-text">Este site não usa cookies nem ferramentas de rastreamento.<br>© <span id="ano">2026</span> Synapse</p>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Synapse</p>
+  </footer>
+</body>
+</html>

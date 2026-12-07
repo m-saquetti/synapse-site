@@ -1,0 +1,8 @@
+# Gerados localmente (capturas de QA pesam dezenas de MB; dist/ é montado pelo workflow).
+qa/
+dist/
+node_modules/
+.playwright-mcp/
+*.log
+Thumbs.db
+.DS_Store
