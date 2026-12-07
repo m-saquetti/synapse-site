@@ -150,12 +150,21 @@ async function failedSteps(api, repo, runId) {
 }
 
 async function triggerRun(api, repo, headSha) {
-  const before = await latestRun(api, repo);
+  // Logo depois de um push, a execução do commit pode levar alguns segundos para aparecer: espera até 45 s antes de disparar outra.
+  let before = await latestRun(api, repo);
+  for (let i = 0; i < 15 && before?.head_sha !== headSha; i += 1) {
+    await sleep(3000);
+    before = await latestRun(api, repo);
+  }
   if (before && before.status !== 'completed') {
     console.log(`Já há uma publicação em andamento (${before.id}); acompanhando.`);
     return before.id;
   }
-  if (before && before.head_sha === headSha && before.conclusion !== 'success') {
+  if (before && before.head_sha === headSha && before.conclusion === 'success') {
+    console.log(`Este commit já foi publicado (${before.id}).`);
+    return before.id;
+  }
+  if (before && before.head_sha === headSha) {
     await api('POST', `/repos/${repo.owner}/${repo.name}/actions/runs/${before.id}/rerun`);
     console.log(`Execução ${before.id} reiniciada.`);
     for (let i = 0; i < 20; i += 1) {
