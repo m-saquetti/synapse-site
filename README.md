@@ -21,7 +21,7 @@ Este é um site estático: HTML, CSS e JavaScript sem framework, sem dependênci
 | `assets/img/og-image.jpg` | Prévia de link 1200×630 (gerada) |
 | `divulgacao/` | Modelo e banners (feed 1080×1350, Status 1080×1920) e texto para WhatsApp. `capturas/` guarda telas reais do Órbita e da galáxia, tiradas do site por `render.mjs` a cada geração: o banner mostra o que o site entrega |
 | `site.config.json` | Fonte única de marca, URL, telefone e e-mail |
-| `tools/` | `serve.mjs`, `render.mjs` (capturas, imagens, QA e modo cinema), `check.mjs`, `set-url.mjs`, `build.mjs` (monta `dist/` para publicar) |
+| `tools/` | `serve.mjs`, `render.mjs` (capturas, imagens, QA e modo cinema), `check.mjs`, `set-url.mjs`, `build.mjs` (monta `dist/` para publicar), `pages.mjs` (estado, publicação e domínio no GitHub Pages) |
 | `.github/workflows/pages.yml` | Publicação automática no GitHub Pages a cada push em `main` |
 
 Versões anteriores: `../_versoes/synapse-site-laranja-v2/` (laranja com malha de sinais), `../_versoes/synapse-site-cinema-v3/` (cinematográfica laranja) e `../_versoes/synapse-site-vinho-v4/` (vinho, com a central de operações e a galáxia antigas).
@@ -63,17 +63,27 @@ Predominância de neutros com acento vinho. Escuro (padrão): `--bg #0c0b0b`, `-
 
 O repositório git local já está pronto (branch `main`, remoto `origin` = `https://github.com/m-saquetti/synapse-site.git`). `qa/` e `dist/` ficam fora do git (`.gitignore`). A cada push em `main`, o workflow `.github/workflows/pages.yml` roda `check.mjs`, monta `dist/` com `tools/build.mjs` (só `index.html`, `robots.txt`, `sitemap.xml` e `assets/`; sem `qa/`, `tools/` nem `divulgacao/`) e publica.
 
-Primeira publicação, feita pelo dono da conta (exige login no GitHub):
+**No ar desde 07/12/2026:** <https://m-saquetti.github.io/synapse-site/> (repositório público `m-saquetti/synapse-site`, Pages com origem **GitHub Actions**). Para publicar uma mudança: commit e `git push`. Em 1 a 3 minutos o site é atualizado; se `check.mjs` ou `build.mjs` falharem, nada é publicado.
 
-1. Em <https://github.com/new>, crie o repositório **`synapse-site`**, **público** e **vazio** (sem README, sem .gitignore, sem licença).
-2. No PowerShell: `cd C:\Users\mgsaq\Documents\Projects\synapse-site` e depois `git push -u origin main`. O Git Credential Manager abre o login do GitHub no navegador na primeira vez.
-3. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Depois, em **Actions**, rode de novo o workflow "Publicar no GitHub Pages" se o primeiro push tiver falhado por falta dessa opção.
-4. Em 1 a 3 minutos o site fica em <https://m-saquetti.github.io/synapse-site/>. Confirme e marque `"siteUrlIsProvisional": false` em `site.config.json`.
+`tools/pages.mjs` usa a credencial que o Git já guardou (o token não é impresso nem gravado):
+
+```powershell
+node tools/pages.mjs status                            # origem do Pages, última publicação e se o site responde
+node tools/pages.mjs publicar                          # ativa a origem "GitHub Actions" se preciso, reexecuta ou dispara a publicação e espera o site responder
+node tools/pages.mjs dominio synapsesistemas.com.br    # liga o domínio próprio; recusa se o DNS ainda não apontar para o GitHub
+```
 
 Teste local do pacote publicado: `node tools/build.mjs` e sirva `dist/` dentro de uma pasta `synapse-site/` (o site usa só caminhos relativos e funciona em subcaminho).
 
+### Domínio `synapsesistemas.com.br` (escolhido; ainda não registrado em 07/12/2026)
+
+1. **Registro (só o titular):** <https://registro.br/busca-dominio/?fqdn=synapsesistemas.com.br>, com CPF ou CNPJ.
+2. **DNS no Registro.br** (Editar zona): quatro registros `A` na raiz `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; opcionalmente `AAAA` `2606:50c0:8000::153` a `2606:50c0:8003::153`; `CNAME` `www` → `m-saquetti.github.io`.
+3. **Verificar o domínio na conta do GitHub** (Settings → Pages → Add a domain, registro `TXT`), o que impede outra conta de usar o domínio.
+4. Com o DNS propagado: `node tools/pages.mjs dominio synapsesistemas.com.br` (configura o domínio, espera o certificado e ativa o HTTPS obrigatório). Depois `node tools/set-url.mjs https://synapsesistemas.com.br/`, `node tools/render.mjs`, `node tools/check.mjs`, commit e push. O endereço `m-saquetti.github.io/synapse-site/` passa a redirecionar para o domínio.
+
 ## Pendências
 
-1. **Domínio próprio (opcional).** `synapsesystem.com` já tem dono; estavam livres `synapsesistemas.com.br` e `synapsesystem.net`. Depois de registrar: `node tools/set-url.mjs https://dominio/`, `node tools/render.mjs`, `node tools/check.mjs`; depois, em **Settings → Pages → Custom domain** (com publicação por Actions não é preciso arquivo `CNAME`) e DNS conforme a documentação do GitHub Pages.
+1. **Domínio próprio:** registrar `synapsesistemas.com.br` e seguir os passos da seção acima. Com publicação por Actions não é preciso arquivo `CNAME`.
 2. **Revisão comercial pelo dono:** validar o uso comercial do relato público do Órbita e revisar os termos de entrega (documentação, treinamento e suporte definidos na proposta).
 3. **Nome da marca:** "Synapse" coincide com o Azure Synapse Analytics (Microsoft, mesma área de dados) e com o nome do próprio aplicativo. Vale consultar o INPI e avaliar se a busca orgânica será prejudicada.

@@ -73,7 +73,12 @@
     .shot-main img { object-position: 0 0; }
     /* Galáxia: captura em retrato (o painel lateral fica de fora), centrada no sistema. */
     .shot-gx { left: 0; bottom: 0; width: 34%; aspect-ratio: 0.9; z-index: 2; border-color: rgba(234, 169, 179, 0.32); }
-    .shot-gx img { object-position: 50% 52%; transform: scale(1.22); transform-origin: 50% 56%; }
+    /* scale 1.16 com origem em 45%: mostra da coluna 73 à 1090 da captura (1180 px), o que inclui "Engenharia" e a órbita externa. */
+    /* O topo do recorte pega o subtítulo e a dica da galáxia cortados (linhas 145–210 da captura): esmaece até o fundo do cartão.
+       A máscara é aplicada antes do scale: 16%/30% da imagem viram cerca de 10%/26% do cartão; os planetas começam em ~35%. */
+    .shot-gx img { object-position: 50% 52%; transform: scale(1.16); transform-origin: 45% 56%;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 16%, #000 30%);
+      mask-image: linear-gradient(to bottom, transparent 0, transparent 16%, #000 30%); }
     .tag {
       position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 10px;
       padding: 8px 16px; border-radius: 999px; font-size: 19px; font-weight: 600; white-space: nowrap;
